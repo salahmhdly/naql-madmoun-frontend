@@ -1,0 +1,74 @@
+.post-footer {
+    display: flex;
+    flex-direction: column;
+    padding: 0 16px;
+    margin: 0;
+}
+
+/* Container for like count */
+.like-count-display {
+    display: flex;
+    justify-content: flex-end; /* Align to the right (start in RTL) */
+    align-items: center;
+    gap: 4px;
+    padding: 8px 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-secondary-color);
+    /* Reserve space to prevent layout shift */
+    min-height: 37px; /* 8px padding + ~21px line-height + 8px padding */
+    box-sizing: border-box;
+    transition: opacity 0.2s ease-in-out;
+    opacity: 0;
+}
+
+.like-count-display.visible {
+    opacity: 1;
+}
+
+/* Container for the action buttons */
+.post-footer-actions {
+    display: flex;
+    justify-content: space-around;
+    border-top: 1px solid var(--border-color);
+}
+
+.footer-action-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-secondary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+    font-family: var(--font-family);
+}
+
+.footer-action-btn:hover:not(:disabled) {
+    background-color: var(--component-bg-color);
+}
+
+.footer-action-btn:disabled {
+    color: var(--light-gray);
+    cursor: not-allowed;
+}
+
+.footer-action-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.footer-action-btn.liked {
+    color: var(--danger-color);
+}
+
+.footer-action-btn.liked svg {
+    fill: var(--danger-color);
+}
